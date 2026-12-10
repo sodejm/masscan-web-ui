@@ -1,0 +1,152 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "masscan-web-ui",
+      "name": "masscan-web-ui"
+    },
+    "properties": [
+      {
+        "name": "masscan-web-ui:tracked-file-count",
+        "value": "93"
+      },
+      {
+        "name": "masscan-web-ui:tracked-tree-sha256",
+        "value": "8178d5a051f8f3152d2d503aab4b3c09f5794c569dd865467b7e53d85475632c"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "bundled:bootstrap",
+      "name": "Bootstrap",
+      "version": "3.3.6",
+      "description": "Version from the distributed CSS and JavaScript banners.",
+      "properties": [
+        {
+          "name": "masscan-web-ui:bundled-files-sha256",
+          "value": "de0b9ed5fbb05918e9b8852d20cd8ed909899f6d367a51c3478b70dc7742046c"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "bundled:glyphicons-halflings",
+      "name": "GLYPHICONS Halflings",
+      "version": "1.009",
+      "description": "Font files distributed with Bootstrap. Version from the TrueType name table.",
+      "properties": [
+        {
+          "name": "masscan-web-ui:bundled-files-sha256",
+          "value": "7aca7809ee71ae935b3e1ae96887bdcd84651970701b5fa05db38a286166f917"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "bundled:font-awesome",
+      "name": "Font Awesome",
+      "version": "3.0",
+      "description": "Stylesheets and bundled font files. Release version from the CSS banner.",
+      "properties": [
+        {
+          "name": "masscan-web-ui:bundled-files-sha256",
+          "value": "7edf4e9b5ccc9d309a4d6b8949530c5ed53a5e8dc6f2f0deb187001613c9b56d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "bundled:jquery",
+      "name": "jQuery",
+      "version": "2.1.4",
+      "description": "Version from the distributed JavaScript banner.",
+      "properties": [
+        {
+          "name": "masscan-web-ui:bundled-files-sha256",
+          "value": "23560da531e52c39bd08c8c9a340c7228d7578af8be4dc94c70f45493592810f"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "bundled:open-sans",
+      "name": "Open Sans",
+      "version": "1.10",
+      "description": "Five bundled font styles. Version from the TrueType name tables.",
+      "properties": [
+        {
+          "name": "masscan-web-ui:bundled-files-sha256",
+          "value": "6009e141f9dfb30fc251264367d435c02c0c3a2e6126ea3c599f60694968b8a9"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "runtime:php",
+      "name": "PHP",
+      "description": "PHP interpreter for the web application."
+    },
+    {
+      "type": "library",
+      "bom-ref": "runtime:dom",
+      "name": "PHP ext-dom",
+      "description": "DOMDocument in export.php."
+    },
+    {
+      "type": "library",
+      "bom-ref": "runtime:json",
+      "name": "PHP ext-json",
+      "description": "json_encode in lib/mysql/class.mysql.php."
+    },
+    {
+      "type": "library",
+      "bom-ref": "runtime:mysqli",
+      "name": "PHP ext-mysqli",
+      "description": "mysqli functions in lib/mysql/class.mysql.php."
+    },
+    {
+      "type": "library",
+      "bom-ref": "runtime:simplexml",
+      "name": "PHP ext-simplexml",
+      "description": "SimpleXML in import.php."
+    },
+    {
+      "type": "application",
+      "bom-ref": "runtime:mysql",
+      "name": "MySQL Server",
+      "description": "Database server declared in the README."
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "masscan-web-ui",
+      "dependsOn": [
+        "bundled:bootstrap",
+        "bundled:glyphicons-halflings",
+        "bundled:font-awesome",
+        "bundled:jquery",
+        "bundled:open-sans",
+        "runtime:php",
+        "runtime:dom",
+        "runtime:json",
+        "runtime:mysqli",
+        "runtime:simplexml",
+        "runtime:mysql"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete",
+      "assemblies": [
+        "masscan-web-ui"
+      ]
+    }
+  ]
+}

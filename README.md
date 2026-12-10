@@ -87,3 +87,29 @@ Took about:9 minutes,41 seconds
 root@kali:/var/www/html# 
 ```
 A total of more than 3 million results are now easily searchable. 
+
+
+## Software bill of materials
+
+[`sbom.cdx.json`](sbom.cdx.json) is a CycloneDX 1.5 inventory of the bundled
+frontend libraries and fonts, plus the PHP interpreter, four PHP extensions,
+and MySQL Server referenced by the application. Bundled versions come from
+the checked-in distribution banners and font metadata. The PHP and MySQL
+versions, web server implementation, and resolved transitive dependencies
+depend on the deployment and remain unspecified.
+
+After staging new or removed source files, regenerate and check the inventory
+with Python 3.11 or newer:
+
+```sh
+python3 tools/generate_sbom.py
+python3 tools/generate_sbom.py --check
+```
+
+Commit the resulting SBOM with the source changes. The generator fingerprints
+the tracked tree, excluding the SBOM and its generation and validation files.
+When a review is required for changed bundled assets, update the corresponding
+component metadata and fingerprint after checking the files' provenance and
+versions. Review the recorded runtime requirements when PHP code or deployment
+instructions change. For newly introduced dependency manifests, extend the
+generator to cover their declared or resolved dependencies before regenerating.
